@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cursos | UTC</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/">CursosUTC</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <div class="ms-auto d-flex gap-2">
+        <a class="btn btn-outline-dark" href="/login">Iniciar sesión</a>
+        <a class="btn btn-dark" href="/register">Nuevo usuario</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container py-5">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <h1 class="display-6 fw-bold">Catálogo de Cursos</h1>
+        <p class="text-muted mb-4">Explora cursos por materia, maestro y horario. (Demo académica con panel administrador)</p>
+        <div class="d-flex gap-2">
+          <a class="btn btn-dark" href="/login">Entrar</a>
+          <a class="btn btn-outline-dark" href="/register">Crear cuenta</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="p-4 glass rounded-4 shadow-sm">
+          <div class="small text-muted">Tips</div>
+          <ul class="mb-0">
+            <li>Diseño responsive</li>
+            <li>Datos desde API</li>
+            <li>Admin registra cursos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container py-4">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h2 class="h4 fw-bold m-0">Cursos disponibles</h2>
+    <span class="text-muted small" id="contador"></span>
+  </div>
+
+  <div class="row g-3" id="gridCursos"></div>
+</main>
+
+<footer class="border-top py-4">
+  <div class="container d-flex justify-content-between small text-muted">
+    <span>UTC · Desarrollo Web Orientado a Servicios</span>
+    <span>Demo Académica</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>

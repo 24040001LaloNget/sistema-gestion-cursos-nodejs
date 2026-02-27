@@ -1,0 +1,27 @@
+:root{
+  --bg: #0b1020;
+  --soft: #f6f7fb;
+  --glass: rgba(255,255,255,.75);
+  --stroke: rgba(15, 23, 42, .12);
+}
+
+.bg-soft { background: var(--soft); }
+
+.hero{
+  background: radial-gradient(1200px 600px at 20% 10%, rgba(0,0,0,.10), transparent),
+              linear-gradient(135deg, #ffffff, #f3f5ff);
+  border-bottom: 1px solid var(--stroke);
+}
+
+.glass{
+  background: var(--glass);
+  border: 1px solid var(--stroke);
+  backdrop-filter: blur(10px);
+}
+
+.card-hover{
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.card-hover:hover{
+  transform: translateY(-4px);
+}

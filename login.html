@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login | CursosUTC</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-soft">
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow-sm rounded-4">
+        <div class="card-body p-4">
+          <h1 class="h4 fw-bold mb-1">Iniciar sesión</h1>
+          <p class="text-muted mb-4">Accede con tu correo y contraseña.</p>
+
+          <div class="alert alert-danger d-none" id="err"></div>
+
+          <form id="formLogin" class="d-grid gap-3">
+            <div>
+              <label class="form-label">Correo</label>
+              <input class="form-control" name="correo" type="email" required>
+            </div>
+            <div>
+              <label class="form-label">Contraseña</label>
+              <input class="form-control" name="password" type="password" required>
+            </div>
+            <button class="btn btn-dark btn-lg" type="submit">Entrar</button>
+            <a href="/register" class="btn btn-outline-dark">Crear cuenta</a>
+          </form>
+
+          <hr class="my-4">
+          <p class="small text-muted mb-0">
+            Admin demo: <b>admin@cursos.com</b> / <b>12345</b> (se guarda encriptado en BD)
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById("formLogin").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const err = document.getElementById("err");
+  err.classList.add("d-none");
+
+  const form = new FormData(e.target);
+  const body = Object.fromEntries(form.entries());
+
+  const res = await fetch("/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+
+  const data = await res.json();
+  if (!data.ok) {
+    err.textContent = data.msg || "Error al iniciar sesión.";
+    err.classList.remove("d-none");
+    return;
+  }
+
+  location.href = data.redirect;
+});
+</script>
+</body>
+</html>
